@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Happiestt Birthdayyyyy 💖✨</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(to right, #e0c3fc, #f9c5d1);
+  text-align: center;
+}
+
+.slide {
+  display: none;
+  height: 100vh;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  animation: fade 0.6s ease;
+}
+
+@keyframes fade {
+  from {opacity: 0;}
+  to {opacity: 1;}
+}
+
+.active { display: flex; }
+
+button {
+  padding: 12px 20px;
+  border-radius: 20px;
+  background: #a855f7;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin: 5px;
+}
+
+.dial-pad {
+  display: grid;
+  grid-template-columns: repeat(3, 70px);
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.dial-btn {
+  background: #fbcfe8;
+  font-size: 20px;
+  padding: 15px;
+  border-radius: 15px;
+  cursor: pointer;
+}
+
+.display {
+  font-size: 24px;
+  letter-spacing: 10px;
+}
+
+.gift-container {
+  display: flex;
+  gap: 30px;
+}
+
+.gift {
+  width: 100px;
+  height: 100px;
+  background: #fbcfe8;
+  border-radius: 15px;
+  font-size: 30px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+}
+
+textarea {
+  width: 70%;
+  height: 150px;
+  border-radius: 10px;
+  padding: 10px;
+}
+
+.hearts {
+  font-size: 30px;
+}
+
+/* Confetti */
+.confetti {
+  position: fixed;
+  width: 10px;
+  height: 10px;
+  background: pink;
+  top: -10px;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  to { transform: translateY(100vh); }
+}
+</style>
+</head>
+
+<body>
+
+<!-- Passcode -->
+<div class="slide active" id="slide1">
+  <h1>Enter Passcode 💖</h1>
+  <p>hint - our favourite code</p>
+
+  <div class="display" id="display"></div>
+
+  <div class="dial-pad">
+    <div class="dial-btn" onclick="press(1)">1</div>
+    <div class="dial-btn" onclick="press(2)">2</div>
+    <div class="dial-btn" onclick="press(3)">3</div>
+    <div class="dial-btn" onclick="press(4)">4</div>
+    <div class="dial-btn" onclick="press(5)">5</div>
+    <div class="dial-btn" onclick="press(6)">6</div>
+    <div class="dial-btn" onclick="press(7)">7</div>
+    <div class="dial-btn" onclick="press(8)">8</div>
+    <div class="dial-btn" onclick="press(9)">9</div>
+    <div class="dial-btn" onclick="clearCode()">C</div>
+    <div class="dial-btn" onclick="press(0)">0</div>
+    <div class="dial-btn" onclick="checkPass()">✔</div>
+  </div>
+</div>
+
+<!-- Click -->
+<div class="slide" id="slide2">
+  <h1>Hey… I have something for you 💕</h1>
+  <button onclick="nextSlide(3)">Click Here</button>
+</div>
+
+<!-- Birthday -->
+<div class="slide" id="slide3">
+  <h1>🎂 Happiesttttt Birthdayyyyy 🎉</h1>
+  <p id="typingText"></p>
+  <button onclick="nextSlide(4)">Next</button>
+</div>
+
+<!-- Gifts -->
+<div class="slide" id="slide4">
+  <h1>I have some gifts for you 🎁</h1>
+  <div class="gift-container">
+    <div class="gift" onclick="nextSlide(5)">🎁</div>
+    <div class="gift" onclick="nextSlide(6)">🎁</div>
+    <div class="gift" onclick="nextSlide(7)">🎁</div>
+  </div>
+  <button onclick="nextSlide(8)">Finish 💖</button>
+</div>
+
+<!-- Gift 1 (ONLY ADDED PHOTO) -->
+<div class="slide" id="slide5">
+  <h1>First Gift 🎀</h1>
+  <img src="https://instagram.fpnq7-9.fna.fbcdn.net/v/t1.15752-9/582262567_2262881050866099_2060281680138854907_n.jpg?stp=dst-jpg_e15_tt6&_nc_cat=111&ccb=7-5&_nc_sid=fc17b8&efg=eyJxZV9ncm91cHMiOlsiaWdkX2Jlc3RfZWZmb3J0X2ltYWdlOnRlc3QiXX0%3D&_nc_ohc=-6W048EVuhUQ7kNvwHBtanK&_nc_oc=AdrZj5hldRddkyFLENQigbf2Dpxq7lL7eJllYPYGutMa9If1OPzgTmnaOSK0357iZWLkAcUDicuocKNpRyq6j5rs&_nc_zt=23&_nc_ht=instagram.fpnq7-9.fna&oh=03_Q7cD5AGo-de1jsd5s4DucfHoSmd57OtbsEGsoeCeMgWOxSS2LA&oe=6A130700" width="200" style="border-radius:15px;">
+  <p>Can't wait to spent more birthdays with you cutie 💕</p>
+  <button onclick="nextSlide(4)">Back</button>
+</div>
+
+<!-- Gift 2 (UNCHANGED) -->
+<div class="slide" id="slide6">
+  <h1>A Message for You 💌</h1>
+  <textarea placeholder="Hii my lovee
+On your special day, I want you to know that how much special you are for me and i am always gratefull to have you on my side ....No matter how much we fight i will never give up on you .....And you need to know that birthdays are a BIG DEAL ... LOVE YOU ALWAYS AND FOREVERRRR!!!!<3🫀💖..."></textarea>
+  <button onclick="nextSlide(4)">Back</button>
+</div>
+
+<!-- Gift 3 (UNCHANGED) -->
+<div class="slide" id="slide7">
+  <h1>The songs that remind me of you 🎶</h1>
+  <ul>
+    <li><iframe style="border-radius:12px" src="https://open.spotify.com/embed/album/42IeGIxYc7xgQ0gvuxcIh6" width="50%" height="152"></iframe></li>
+    <li><iframe style="border-radius:12px" src="https://open.spotify.com/embed/album/5gs1aXFfp7NOeASaSEt1wX" width="50%" height="152"></iframe></li>
+    <li><iframe style="border-radius:12px" src="https://open.spotify.com/embed/album/6XgV61OBbr8gHlXdAQ89Sj" width="50%" height="152"></iframe></li>
+  </ul>
+  <button onclick="nextSlide(4)">Back</button>
+</div>
+
+<!-- Love -->
+<div class="slide" id="slide8">
+  <h1>Love You Always & Forever 💖</h1>
+  <div class="hearts" onclick="alert('💖 You are my favourite person 💖')">
+    ❤️ 💕 ❤️ 💕
+  </div>
+</div>
+
+<script>
+let code = "";
+
+function press(num) {
+  if(code.length < 4) {
+    code += num;
+    document.getElementById("display").innerText = "*".repeat(code.length);
+  }
+}
+
+function clearCode() {
+  code = "";
+  document.getElementById("display").innerText = "";
+}
+
+function checkPass() {
+  if(code === "2222") {
+    nextSlide(2);
+  } else {
+    alert("Wrong passcode 😢");
+    clearCode();
+  }
+}
+
+function nextSlide(num) {
+  document.querySelectorAll(".slide").forEach(s => s.classList.remove("active"));
+  document.getElementById("slide" + num).classList.add("active");
+
+  if(num === 3) {
+    startTyping();
+    createConfetti();
+  }
+}
+
+function startTyping() {
+  let text = "ILOVE YOUUUU SHUMIII!!!!! ✨";
+  let i = 0;
+  let typing = setInterval(() => {
+    document.getElementById("typingText").innerHTML += text.charAt(i);
+    i++;
+    if(i >= text.length) clearInterval(typing);
+  }, 80);
+}
+
+function createConfetti() {
+  for(let i=0;i<50;i++){
+    let c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=Math.random()*100+"vw";
+    c.style.animationDuration=(Math.random()*3+2)+"s";
+    document.body.appendChild(c);
+    setTimeout(()=>c.remove(),5000);
+  }
+}
+</script>
+
+</body>
+</html>
